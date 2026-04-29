@@ -37,7 +37,7 @@ public class SearchService {
             throw new BusinessException(ErrorCode.PARAM_MISSING, "搜索关键词必填");
         }
 
-        keyword = keyword.trim();
+        final String searchKeyword = keyword.trim();
 
         Family family = familyMapper.selectById(familyId);
         if (family == null || family.getStatus() != Constants.STATUS_ACTIVE) {
@@ -49,7 +49,7 @@ public class SearchService {
             throw new BusinessException(ErrorCode.NO_FAMILY_PERMISSION);
         }
 
-        saveSearchHistory(userId, keyword, searchType);
+        saveSearchHistory(userId, searchKeyword, searchType);
 
         List<Map<String, Object>> results = new ArrayList<>();
         long total = 0;
@@ -58,13 +58,13 @@ public class SearchService {
             LambdaQueryWrapper<Member> mWrapper = new LambdaQueryWrapper<>();
             mWrapper.eq(Member::getFamilyId, familyId)
                     .eq(Member::getStatus, Constants.STATUS_ACTIVE)
-                    .like(Member::getName, keyword)
+                    .like(Member::getName, searchKeyword)
                     .or()
-                    .like(Member::getProfession, keyword)
+                    .like(Member::getProfession, searchKeyword)
                     .or()
-                    .like(Member::getResidence, keyword)
+                    .like(Member::getResidence, searchKeyword)
                     .or()
-                    .like(Member::getBio, keyword)
+                    .like(Member::getBio, searchKeyword)
                     .orderByDesc(Member::getGeneration)
                     .orderByAsc(Member::getName);
 
@@ -90,9 +90,9 @@ public class SearchService {
             LambdaQueryWrapper<Post> pWrapper = new LambdaQueryWrapper<>();
             pWrapper.eq(Post::getFamilyId, familyId)
                     .eq(Post::getStatus, Constants.STATUS_ACTIVE)
-                    .and(w -> w.like(Post::getContent, keyword)
-                            .or().like(Post::getLocation, keyword)
-                            .or().like(Post::getTags, keyword))
+                    .and(w -> w.like(Post::getContent, searchKeyword)
+                            .or().like(Post::getLocation, searchKeyword)
+                            .or().like(Post::getTags, searchKeyword))
                     .orderByDesc(Post::getEventDate)
                     .orderByDesc(Post::getCreateTime);
 
@@ -119,9 +119,9 @@ public class SearchService {
             LambdaQueryWrapper<Event> eWrapper = new LambdaQueryWrapper<>();
             eWrapper.eq(Event::getFamilyId, familyId)
                     .in(Event::getStatus, Constants.EVENT_STATUS_ONGOING, Constants.EVENT_STATUS_COMPLETED)
-                    .and(w -> w.like(Event::getTitle, keyword)
-                            .or().like(Event::getDescription, keyword)
-                            .or().like(Event::getLocation, keyword))
+                    .and(w -> w.like(Event::getTitle, searchKeyword)
+                            .or().like(Event::getDescription, searchKeyword)
+                            .or().like(Event::getLocation, searchKeyword))
                     .orderByDesc(Event::getEventDate)
                     .orderByDesc(Event::getCreateTime);
 
