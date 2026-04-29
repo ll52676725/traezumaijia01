@@ -1,10 +1,8 @@
 package com.zumaiji.common;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
-@AllArgsConstructor
 public enum ErrorCode {
 
     SUCCESS(0, "success"),
@@ -47,4 +45,9 @@ public enum ErrorCode {
 
     private final int code;
     private final String message;
+
+    ErrorCode(int code, String message) {
+        this.code = code;
+        this.message = message;
+    }
 }

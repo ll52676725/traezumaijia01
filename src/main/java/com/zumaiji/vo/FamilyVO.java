@@ -38,17 +38,3 @@ public class FamilyVO {
 
     private List<AdminVO> admins;
 }
-
-@Data
-class GuardianVO {
-    private Long userId;
-    private String nickname;
-    private String avatarUrl;
-}
-
-@Data
-class AdminVO {
-    private Long userId;
-    private String nickname;
-    private String avatarUrl;
-}
